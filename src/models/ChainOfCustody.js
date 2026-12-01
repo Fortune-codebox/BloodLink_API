@@ -14,7 +14,7 @@ ChainOfCustody.init(
         type: DataTypes.UUID, 
         allowNull: false,
         references: {model: 'blood_bags', key: 'id'},
-        onDelete: 'CASCADE',
+        onDelete: 'RESTRICT',
         onUpdate: 'CASCADE',
     },
     actorRole: { type: DataTypes.STRING, allowNull: false }, // donor, facility_staff, lab, admin

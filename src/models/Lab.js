@@ -14,7 +14,7 @@ Lab.init(
         type: DataTypes.UUID, 
         allowNull: true,
         references: {model: 'facilities', key: 'id'},
-        onDelete: 'CASCADE',
+        onDelete: 'SET NULL',
         onUpdate: 'CASCADE'
     },
     name: { type: DataTypes.STRING, allowNull: false },

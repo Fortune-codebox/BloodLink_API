@@ -15,7 +15,7 @@ LabResult.init(
         allowNull: false, 
         unique: true,
         references: {model: 'lab_scans', key: 'id'},
-        onDelete: 'CASCADE',
+        onDelete: 'RESTRICT',
         onUpdate: 'CASCADE'
     },
     hiv: { 

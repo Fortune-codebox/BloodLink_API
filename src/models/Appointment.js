@@ -14,21 +14,21 @@ Appointment.init(
         type: DataTypes.UUID, 
         allowNull: false,
         references: {model: "blood_requests", key: "id"},
-        onDelete: 'CASCADE',
+        onDelete: 'SET NULL',
         onUpdate: 'CASCADE'
     },
     donorId: { 
         type: DataTypes.UUID, 
         allowNull: false,
         references: {model: "donor_profiles", key: "id"},
-        onDelete: 'CASCADE',
+        onDelete: 'RESTRICT',
         onUpdate: 'CASCADE'
     },
     facilityId: { 
         type: DataTypes.UUID, 
         allowNull: false,
         references: { model: 'facilities', key: 'id' },
-        onDelete: 'CASCADE',
+        onDelete: 'RESTRICT',
         onUpdate: 'CASCADE',
     },
     scheduledFor: { 

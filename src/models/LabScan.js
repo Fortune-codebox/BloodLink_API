@@ -14,14 +14,14 @@ LabScan.init(
         type: DataTypes.UUID, 
         allowNull: false,
         references: {model: 'blood_bags', key: 'id'},
-        onDelete: 'CASCADE',
+        onDelete: 'RESTRICT',
         onUpdate: 'CASCADE'
     },
     labId: { 
         type: DataTypes.UUID, 
         allowNull: false,
         references: {model: 'labs', key: 'id'},
-        onDelete: 'CASCADE',
+        onDelete: 'RESTRICT',
         onUpdate: 'CASCADE'
     },
     scannedQr: { type: DataTypes.STRING, allowNull: false },

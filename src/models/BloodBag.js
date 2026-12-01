@@ -15,14 +15,14 @@ BloodBag.init(
         allowNull: false, 
         unique: true,
         references: {model: "donations", key: "id"},
-        onDelete: "CASCADE",
+        onDelete: "RESTRICT",
         onUpdate: "CASCADE"
     },
     facilityId: { 
         type: DataTypes.UUID, 
         allowNull: false,
         references: {model: "facilities", key: "id"},
-        onDelete: "CASCADE",
+        onDelete: "RESTRICT",
         onUpdate: "CASCADE"
 
     },

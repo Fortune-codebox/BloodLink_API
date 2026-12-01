@@ -29,7 +29,7 @@ Donation.init(
         type: DataTypes.UUID, 
         allowNull: false,
         references: { model: 'facilities', key: 'id' },
-        onDelete: 'CASCADE',
+        onDelete: 'RESTRICT',
         onUpdate: 'CASCADE',
     },
     donatedAt: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },

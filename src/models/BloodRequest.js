@@ -21,12 +21,15 @@ BloodRequest.init(
         type: DataTypes.UUID, 
         allowNull: true,
         references: {model: "family_requesters", key: 'id'},
-        onDelete: 'CASCADE',
+        onDelete: 'SET NULL',
         onUpdate: 'CASCADE'
     },
     bloodGroupId: { 
         type: DataTypes.UUID, 
-        allowNull: false 
+        allowNull: false,
+        references: {model: 'blood_groups', key: 'id'},
+        onDelete: 'RESTRICT',
+        onUpdate: 'CASCADE'
     },
     unitsNeeded: { 
         type: DataTypes.INTEGER, 

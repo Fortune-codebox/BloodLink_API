@@ -14,12 +14,15 @@ Report.init(
         type: DataTypes.UUID, 
         allowNull: true,
         references: {model: 'blood_requests', key: 'id'},
-        onDelete: 'CASCADE',
+        onDelete: 'SET NULL',
         onUpdate: 'CASCADE'
     },
     reportedByUserId: { 
         type: DataTypes.UUID, 
-        allowNull: false 
+        allowNull: false,
+        references: {model: 'users', key: 'id'},
+        onDelete: 'RESTRICT',
+        onUpdate: 'CASCADE'
     },
     reason: { type: DataTypes.STRING, allowNull: false }, // e.g. "asked for money"
     details: { type: DataTypes.TEXT, allowNull: true },

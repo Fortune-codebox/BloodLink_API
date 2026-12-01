@@ -12,11 +12,17 @@ CompatibilityRule.init(
     },
     donorGroupId: { 
         type: DataTypes.UUID, 
-        allowNull: false 
+        allowNull: false,
+        references: {model: 'blood_groups', key: 'id'},
+        onDelete: 'RESTRICT',
+        onUpdate: 'CASCADE'
     },
     recipientGroupId: { 
         type: DataTypes.UUID, 
-        allowNull: false 
+        allowNull: false,
+        references: {model: 'blood_groups', key: 'id'},
+        onDelete: 'RESTRICT',
+        onUpdate: 'CASCADE'
     },
   },
   {
