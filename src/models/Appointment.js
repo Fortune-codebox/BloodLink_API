@@ -11,8 +11,8 @@ Appointment.init(
         primaryKey: true 
     },
     requestId: { 
-        type: DataTypes.UUID, 
-        allowNull: false,
+        type: DataTypes.UUID,
+        allowNull: true,
         references: {model: "blood_requests", key: "id"},
         onDelete: 'SET NULL',
         onUpdate: 'CASCADE'

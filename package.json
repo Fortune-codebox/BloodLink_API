@@ -7,7 +7,12 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:sync": "node src/scripts/sync.js",
+    "db:sync:alter": "node src/scripts/sync.js --alter",
+    "db:sync:force": "node src/scripts/sync.js --force",
+    "db:seed": "node --experimental-specifier-resolution=node node_modules/sequelize-cli/lib/sequelize db:seed:all",
+    "db:seed:undo": "node --experimental-specifier-resolution=node node_modules/sequelize-cli/lib/sequelize db:seed:undo:all"
   },
   "keywords": [
     "authentication",
@@ -34,6 +39,7 @@
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
-    "nodemon": "^3.0.1"
+    "nodemon": "^3.0.1",
+    "sequelize-cli": "^6.6.5"
   }
 }
