@@ -11,6 +11,7 @@
 // Never run this in production — use migrations instead.
 
 import sequelize from '../config/database.js';
+import '../models/index.js';
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
@@ -41,7 +42,7 @@ async function sync() {
     console.log('✅ Sync complete');
     await sequelize.close();
     process.exit(0);
-    
+
   } catch (err) {
 
     console.error('Sync failed:');
