@@ -153,65 +153,70 @@ export const updateDonorProfileValidation = [
 
 /**
  * @swagger
- * /donor/profile:
+ * /donors/profile:
  *   post:
- *     summary: create donor profile (authenticated)
- *     tags: [Authentication]
+ *     summary: Create donor profile (authenticated)
+ *     tags: [Donors]
  *     security:
  *       - bearerAuth: []
  *     requestBody:
  *       required: false
  *       content:
  *         application/json:
- *           shema:
+ *           schema:
  *             type: object
- *           properties:
- *             bloodGroupId:
- *               type: string,
- *               format: uuid
- *             dateOfBirth:
- *               type: string
- *               format: date
- *             sex:
- *               type: string
- *               enum: [male, female, other]
- *               description: Donor's sex
- *             location:
- *               type: object
- *               description: Human-readable address for display. Coordinates must be sent separately in lat/lng.
- *             lat:
- *               type: number
- *               format: float
- *               minimum: -90
- *               maximum: 90
- *               description: Latitude of the donor's location. Must be sent together with `lng`
- *             lng:
- *               type: number
- *               format: float
- *               minimum: -180
- *               maximum: 180
- *               description: Longitude of the donor's location. Must be sent together with `lat`
- *             radiusKm:
- *               type: integer
- *               minimum: 1
- *               maximum: 100
- *               default: 15
- *               description: Notification radius in kilometer
- *             available:
- *               type: boolean
- *               default: true
- *               description: Whether the donor is available to receive blood requests alerts
- * 
- *            
+ *             properties:
+ *               bloodGroupId:
+ *                 type: string
+ *                 format: uuid
+ *               dateOfBirth:
+ *                 type: string
+ *                 format: date
+ *               sex:
+ *                 type: string
+ *                 enum: [male, female, other]
+ *                 description: Donor's sex
+ *               location:
+ *                 type: object
+ *                 description: Human-readable address for display. Coordinates must be sent separately in lat/lng.
+ *                 example:
+ *                   area: Lekki
+ *                   city: Lagos
+ *                   state: Lagos
+ *                 additionalProperties: true
+ *               lat:
+ *                 type: number
+ *                 format: float
+ *                 minimum: -90
+ *                 maximum: 90
+ *                 description: Latitude. Must be sent together with `lng`.
+ *               lng:
+ *                 type: number
+ *                 format: float
+ *                 minimum: -180
+ *                 maximum: 180
+ *                 description: Longitude. Must be sent together with `lat`.
+ *               radiusKm:
+ *                 type: integer
+ *                 minimum: 1
+ *                 maximum: 100
+ *                 default: 15
+ *                 description: Notification radius in kilometres.
+ *               available:
+ *                 type: boolean
+ *                 default: true
+ *                 description: Whether the donor is available to receive blood request alerts.
  *     responses:
  *       201:
- *         description: donor profile created successfully
+ *         description: Donor profile created successfully
  *       400:
- *         description: Validation Error
- *      
+ *         description: Validation error
+ *       401:
+ *         description: Unauthorized — missing or invalid JWT
+ *       409:
+ *         description: Donor profile already exists for this user
  */
-router.post('/donors/profile', protect, createDonorProfileValidation, createDonorProfile);
-
+router.post('/profile', protect, createDonorProfileValidation, createDonorProfile);
 
 
 

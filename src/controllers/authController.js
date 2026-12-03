@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
-import {User} from '../models';
+import {User} from '../models/index.js';
 import { sendResetPasswordEmail } from '../services/emailService.js';
 
 const generateToken = (id) => {
