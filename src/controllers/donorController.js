@@ -37,3 +37,7 @@ export const createDonorProfile = async (req,res,next) => {
         next(error);
     }
 }
+
+export const updateDonorProfile = async (req,res,next) => {
+    
+}

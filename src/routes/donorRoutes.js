@@ -1,7 +1,7 @@
 import express from 'express';
 import { body } from 'express-validator';
 import { protect, authorize } from '../middleware/authMiddleware.js';
-import { createDonorProfile } from '../controllers/donorController.js';
+import { createDonorProfile, updateDonorProfile } from '../controllers/donorController.js';
 
 const router = express.Router();
 
@@ -218,6 +218,86 @@ export const updateDonorProfileValidation = [
  */
 router.post('/profile', protect, createDonorProfileValidation, createDonorProfile);
 
+
+/**
+ * @swagger
+ * /donors/profile:
+ *   patch:
+ *     summary: Update the authenticated donor's profile
+ *     description: |
+ *       Partially updates the donor's own profile. Only fields present in the body are updated.
+ *       The profile is resolved from the JWT (userId) — no ID is required in the URL or body.
+ *       If `bloodGroupId` is changed, `bloodGroupVerified` is automatically reset to `false`
+ *       and must be re-verified by a lab result on the next donation.
+ *     tags: [Donors]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: false
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               bloodGroupId:
+ *                 type: string
+ *                 format: uuid
+ *                 description: New blood group UUID. Changing it resets bloodGroupVerified.
+ *               dateOfBirth:
+ *                 type: string
+ *                 format: date
+ *                 description: Must be a valid date (YYYY-MM-DD). Donor must be 18–65 years old.
+ *               sex:
+ *                 type: string
+ *                 enum: [male, female, other]
+ *                 description: Donor's sex
+ *               location:
+ *                 type: object
+ *                 description: Human-readable address for display. Coordinates must be sent separately in lat/lng.
+ *               lat:
+ *                 type: number
+ *                 format: float
+ *                 minimum: -90
+ *                 maximum: 90
+ *                 description: Latitude. Must be sent together with `lng`.
+ *               lng:
+ *                 type: number
+ *                 format: float
+ *                 minimum: -180
+ *                 maximum: 180
+ *                 description: Longitude. Must be sent together with `lat`.
+ *               radiusKm:
+ *                 type: integer
+ *                 minimum: 1
+ *                 maximum: 100
+ *                 description: Notification radius in kilometres.
+ *               available:
+ *                 type: boolean
+ *                 description: Whether the donor is available to receive blood request alerts.
+ *     responses:
+ *       200:
+ *         description: Donor profile updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     profile:
+ *                       $ref: '#/components/schemas/DonorProfile'
+ *       400:
+ *         description: Validation error (invalid field, invalid age, invalid blood group)
+ *       401:
+ *         description: Unauthorized — missing or invalid JWT
+ *       404:
+ *         description: Donor profile not found — create one first with POST /donors/profile
+ */
+router.patch('/profile', protect, updateDonorProfileValidation, updateDonorProfile);
 
 
 
