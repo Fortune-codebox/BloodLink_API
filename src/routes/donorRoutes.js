@@ -156,6 +156,8 @@ export const updateDonorProfileValidation = [
  * /donors/profile:
  *   post:
  *     summary: Create donor profile (authenticated)
+ *     description: |
+ *       Create an authenticated donor profile, user must be authenticated and send Bearer Token to access this route
  *     tags: [Donors]
  *     security:
  *       - bearerAuth: []
@@ -254,6 +256,10 @@ router.post('/profile', protect, createDonorProfileValidation, createDonorProfil
  *               location:
  *                 type: object
  *                 description: Human-readable address for display. Coordinates must be sent separately in lat/lng.
+ *                 example:
+ *                   area: Island
+ *                   city: Lagos
+ *                   state: Lagos
  *               lat:
  *                 type: number
  *                 format: float
@@ -277,19 +283,6 @@ router.post('/profile', protect, createDonorProfileValidation, createDonorProfil
  *     responses:
  *       200:
  *         description: Donor profile updated successfully
- *         content:
- *           application/json:
- *             schema:
- *               type: object
- *               properties:
- *                 status:
- *                   type: string
- *                   example: success
- *                 data:
- *                   type: object
- *                   properties:
- *                     profile:
- *                       $ref: '#/components/schemas/DonorProfile'
  *       400:
  *         description: Validation error (invalid field, invalid age, invalid blood group)
  *       401:
