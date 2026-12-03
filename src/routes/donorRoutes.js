@@ -1,7 +1,7 @@
 import express from 'express';
 import { body } from 'express-validator';
 import { protect, authorize } from '../middleware/authMiddleware.js';
-import { registerDonor } from '../controllers/donorController.js';
+import { createDonorProfile } from '../controllers/donorController.js';
 
 const router = express.Router();
 
@@ -20,6 +20,7 @@ const isAtMost65 = (value) => {
   return age <= 65;
 };
 
+//Read up on all validators: https://github.com/validatorjs/validator.js
 export const createDonorProfileValidation = [
   body('bloodGroupId')
     .optional()
@@ -150,7 +151,66 @@ export const updateDonorProfileValidation = [
     .withMessage('userId is taken from the authenticated user'),
 ];
 
-router.post('/donors/profile', protect, createDonorProfileValidation, registerDonor);
+/**
+ * @swagger
+ * /donor/profile:
+ *   post:
+ *     summary: create donor profile (authenticated)
+ *     tags: [Authentication]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: false
+ *       content:
+ *         application/json:
+ *           shema:
+ *             type: object
+ *           properties:
+ *             bloodGroupId:
+ *               type: string,
+ *               format: uuid
+ *             dateOfBirth:
+ *               type: string
+ *               format: date
+ *             sex:
+ *               type: string
+ *               enum: [male, female, other]
+ *               description: Donor's sex
+ *             location:
+ *               type: object
+ *               description: Human-readable address for display. Coordinates must be sent separately in lat/lng.
+ *             lat:
+ *               type: number
+ *               format: float
+ *               minimum: -90
+ *               maximum: 90
+ *               description: Latitude of the donor's location. Must be sent together with `lng`
+ *             lng:
+ *               type: number
+ *               format: float
+ *               minimum: -180
+ *               maximum: 180
+ *               description: Longitude of the donor's location. Must be sent together with `lat`
+ *             radiusKm:
+ *               type: integer
+ *               minimum: 1
+ *               maximum: 100
+ *               default: 15
+ *               description: Notification radius in kilometer
+ *             available:
+ *               type: boolean
+ *               default: true
+ *               description: Whether the donor is available to receive blood requests alerts
+ * 
+ *            
+ *     responses:
+ *       201:
+ *         description: donor profile created successfully
+ *       400:
+ *         description: Validation Error
+ *      
+ */
+router.post('/donors/profile', protect, createDonorProfileValidation, createDonorProfile);
 
 
 

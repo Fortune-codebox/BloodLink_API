@@ -1,6 +1,6 @@
 import {DonorProfile} from '../models'
 
 
-export const registerDonor = (req,res,next) => {
-    
+export const createDonorProfile = (req,res,next) => {
+
 }

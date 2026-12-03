@@ -26,7 +26,7 @@ async function sync() {
 
   try {
     await sequelize.authenticate();
-    console.log(`✅ Connected to: ${process.env.DB_NAME} (${process.env.DB_HOST})`);
+    console.log(`Connected to: ${process.env.DB_NAME} (${process.env.DB_HOST})`);
 
     if (force) {
       console.log('force: true — dropping and recreating ALL tables');
@@ -39,7 +39,7 @@ async function sync() {
       await sequelize.sync();
     }
 
-    console.log('✅ Sync complete');
+    console.log('Sync complete');
     await sequelize.close();
     process.exit(0);
 
