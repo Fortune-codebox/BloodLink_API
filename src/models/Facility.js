@@ -31,6 +31,14 @@ Facility.init(
         type: DataTypes.JSON, 
         allowNull: true 
     },
+    lat: {
+      type: DataTypes.DECIMAL(10, 7),
+      allowNull: true,
+    },
+    lng: {
+      type: DataTypes.DECIMAL(10, 7),
+      allowNull: true,
+    },
     type: {
       type: DataTypes.ENUM('hospital', 'blood_bank', 'maternity', 'sickle_cell_clinic', 'other'),
       allowNull: false,
