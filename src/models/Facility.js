@@ -57,11 +57,11 @@ Facility.init(
     sequelize, 
     modelName: 'Facility', 
     tableName: 'facilities',
-     indexes: [
-      { fields: ['lat'] },
-      { fields: ['lng'] },
-      { fields: ['verificationStatus'] },
-    ]
+    indexes: [
+    { fields: ['lat'] },
+    { fields: ['lng'] },
+    { fields: ['verificationStatus'] },
+  ]
   }
 );
 
