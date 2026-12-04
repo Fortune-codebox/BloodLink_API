@@ -42,3 +42,5 @@ exports.cancelAppointment = async (req, res) => {
   }
 };
 
+router.patch('/:id/confirm', auth, appointmentController.confirmAppointment);
+router.patch('/:id/cancel', auth, appointmentController.cancelAppointment);
