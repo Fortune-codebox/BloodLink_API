@@ -134,7 +134,38 @@ export const getDonorHistory = async (req, res, next) => {
 };
 
 export const getDonorEligibility = async (req, res, next) => {
+  try {
+    const profile = await DonorProfile.findByPk(req.params.id);
 
-    
-}
+    if (!profile) {
+      return res.status(404).json({ message: 'Donor not found' });
+    }
+
+    const today = new Date();
+    const nextEligible = profile.nextEligibleDate
+      ? new Date(profile.nextEligibleDate)
+      : null;
+
+    const isEligible = profile.status === 'active'
+      && profile.available
+      && (!nextEligible || nextEligible <= today);
+
+    const daysUntilEligible = isEligible || !nextEligible
+      ? 0
+      : Math.ceil((nextEligible - today) / (1000 * 60 * 60 * 24));
+
+    return res.status(200).json({
+      status: 'success',
+      data: {
+        eligible: isEligible,
+        status: profile.status,
+        available: profile.available,
+        nextEligibleDate: profile.nextEligibleDate,
+        daysUntilEligible,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 

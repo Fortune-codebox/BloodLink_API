@@ -414,6 +414,7 @@ router.get('/:id/history', protect, getDonorHistory);
  *                     nextEligibleDate:
  *                       type: string
  *                       format: date
+ *                       nullable: true
  *                       example: 2027-3-11
  *                     daysUntilEligible:
  *                       type: integer
