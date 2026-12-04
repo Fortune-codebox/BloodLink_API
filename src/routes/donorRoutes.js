@@ -1,7 +1,7 @@
 import express from 'express';
 import { body } from 'express-validator';
 import { protect, authorize } from '../middleware/authMiddleware.js';
-import { createDonorProfile, updateDonorProfile } from '../controllers/donorController.js';
+import { createDonorProfile, updateDonorProfile, getDonorHistory } from '../controllers/donorController.js';
 
 const router = express.Router();
 
@@ -292,6 +292,79 @@ router.post('/profile', protect, createDonorProfileValidation, createDonorProfil
  */
 router.patch('/profile', protect, updateDonorProfileValidation, updateDonorProfile);
 
+ /**
+ * @swagger
+ * /donors/{id}/history:
+ *   get:
+ *     summary: Get a donor's donation history and eligibility status
+ *     description: |
+ *       Returns the donor's full donation history plus their next eligible date.
+ *       `{id}` is the DonorProfile UUID (not the User UUID).
+ *       Access is restricted to the donor themselves and admins.
+ *     tags: [Donors]
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: DonorProfile UUID
+ *         example: "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+ *     responses:
+ *       200:
+ *         description: Donation history retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     totalDonations:
+ *                       type: integer
+ *                       example: 5
+ *                     nextEligibleDate:
+ *                       type: string
+ *                       format: date
+ *                       nullable: true
+ *                       example: "2026-03-15"
+ *                     donations:
+ *                       type: array
+ *                       items:
+ *                         type: object
+ *                         properties:
+ *                           id:
+ *                             type: string
+ *                             format: uuid
+ *                           facilityId:
+ *                             type: string
+ *                             format: uuid
+ *                           donatedAt:
+ *                             type: string
+ *                             format: date-time
+ *                           outcome:
+ *                             type: string
+ *                             enum: [completed, deferred, failed]
+ *                           deferralReason:
+ *                             type: string
+ *                             nullable: true
+ *       400:
+ *         description: Invalid donor ID (not a UUID)
+ *       401:
+ *         description: Unauthorized — missing or invalid JWT
+ *       403:
+ *         description: Forbidden — you can only view your own history (unless admin)
+ *       404:
+ *         description: Donor not found
+ */
+router.get('/:id/history', protect, getDonorHistory);
 
 
 export default router;

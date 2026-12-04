@@ -1,4 +1,4 @@
-import {DonorProfile, BloodGroup} from '../models/index.js'
+import {DonorProfile, BloodGroup, Donation} from '../models/index.js'
 
 
 export const createDonorProfile = async (req,res,next) => {
@@ -88,6 +88,45 @@ export const updateDonorProfile = async (req, res, next) => {
     return res.status(200).json({
       status: 'success',
       data: { profile },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+
+export const getDonorHistory = async (req, res, next) => {
+  try {
+    const profile = await DonorProfile.findByPk(req.params.id, {
+      include: [
+        {
+          model: Donation,
+          as: 'donations',
+          attributes: ['id', 'facilityId', 'donatedAt', 'outcome', 'deferralReason'],
+          separate: true,  // avoids duplication with hasMany
+          order: [['donatedAt', 'DESC']],
+        },
+      ],
+    });
+
+    if (!profile) {
+      return res.status(404).json({ message: 'Donor not found' });
+    }
+
+    // Access control — only the owner or an admin
+    const isOwner = profile.userId === req.user.id;
+    const isAdmin = req.user.role === 'admin';
+    if (!isOwner && !isAdmin) {
+      return res.status(403).json({ message: 'You can only view your own history' });
+    }
+
+    return res.status(200).json({
+      status: 'success',
+      data: {
+        totalDonations: profile.totalDonations,
+        nextEligibleDate: profile.nextEligibleDate,
+        donations: profile.donations,
+      },
     });
   } catch (error) {
     next(error);
