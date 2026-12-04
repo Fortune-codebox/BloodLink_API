@@ -132,3 +132,9 @@ export const getDonorHistory = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getDonorEligibility = async (req, res, next) => {
+
+    
+}
+
