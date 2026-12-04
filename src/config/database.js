@@ -28,7 +28,7 @@ export const connectDB = async () => {
     
     // Sync database in development mode
     if (process.env.NODE_ENV === 'development') {
-      await sequelize.sync({ alter: true });
+      await sequelize.sync(); //{ alter: true }
       console.log('Database synced successfully.');
     }
   } catch (error) {

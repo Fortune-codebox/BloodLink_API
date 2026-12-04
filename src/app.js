@@ -5,6 +5,7 @@ import swaggerUi from 'swagger-ui-express';
 import { specs } from './config/swagger.js';
 import { connectDB } from './config/database.js';
 import authRoutes from './routes/authRoutes.js';
+import donorRoutes from './routes/donorRoutes.js'
 import externalApiRoutes from './routes/externalApiRoutes.js';
 import errorHandler from './middleware/errorHandler.js';
 
@@ -27,6 +28,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs, { explorer: true })
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/donors', donorRoutes)
 app.use('/api/external', externalApiRoutes);
 
 // Error handling
