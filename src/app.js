@@ -7,6 +7,9 @@ import { connectDB } from './config/database.js';
 import authRoutes from './routes/authRoutes.js';
 import externalApiRoutes from './routes/externalApiRoutes.js';
 import errorHandler from './middleware/errorHandler.js';
+import facilityRoutes from './routes/facilityRoutes.js';
+import requesterRoutes from './routes/requesterRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
 
 // Load environment variables
 dotenv.config();
@@ -28,11 +31,11 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs, { explorer: true })
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/external', externalApiRoutes);
+app.use('/api/facilities', facilityRoutes);
+app.use('/api/requesters', requesterRoutes);
+app.use('/api/admins', adminRoutes);
 
-// Error handling
-app.use(errorHandler);
-
-// Handle 404
+// Handle 404 for unmatched routes
 app.use((req, res) => {
   res.status(404).json({
     status: 'error',
@@ -40,15 +43,14 @@ app.use((req, res) => {
   });
 });
 
-// Start server
+// Central error handling
+app.use(errorHandler);
+
 const PORT = process.env.PORT || 3001;
 
 const startServer = async () => {
   try {
-    // Connect to database
     await connectDB();
-
-    // Start listening
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
       console.log(`Swagger documentation available at http://localhost:${PORT}/api-docs`);
@@ -59,4 +61,11 @@ const startServer = async () => {
   }
 };
 
-startServer();
+const isMainModule =
+  process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replace(/\\/g, '/')}`).href;
+
+if (isMainModule) {
+  startServer();
+}
+
+export default app;
