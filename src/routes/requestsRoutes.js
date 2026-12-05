@@ -4,7 +4,7 @@ import {
   createRequest,
   getRequests,
   respondToRequest,
-} from '../controllers/request.controller.js';
+} from '../controllers/requestController.js';
 import { protect } from '../middleware/authMiddleware.js';
 import { requireVerifiedFacility } from '../middleware/requireVerifiedFacility.js';
 
