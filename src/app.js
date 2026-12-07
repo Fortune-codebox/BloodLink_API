@@ -5,7 +5,10 @@ import swaggerUi from 'swagger-ui-express';
 import { specs } from './config/swagger.js';
 import { connectDB } from './config/database.js';
 import authRoutes from './routes/authRoutes.js';
+import donorRoutes from './routes/donorRoutes.js'
 import externalApiRoutes from './routes/externalApiRoutes.js';
+import requestRoutes from './routes/requestsRoutes.js';
+import { startMatchingCron } from './jobs/matchingCron.js';
 import errorHandler from './middleware/errorHandler.js';
 import facilityRoutes from './routes/facilityRoutes.js';
 import requesterRoutes from './routes/requesterRoutes.js';
@@ -30,7 +33,9 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs, { explorer: true })
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/donors', donorRoutes)
 app.use('/api/external', externalApiRoutes);
+app.use('/api/requests', requestRoutes);
 app.use('/api/facilities', facilityRoutes);
 app.use('/api/requesters', requesterRoutes);
 app.use('/api/admins', adminRoutes);
@@ -54,6 +59,7 @@ const startServer = async () => {
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
       console.log(`Swagger documentation available at http://localhost:${PORT}/api-docs`);
+      startMatchingCron();
     });
   } catch (error) {
     console.error('Failed to start server:', error);

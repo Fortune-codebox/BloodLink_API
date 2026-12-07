@@ -1,6 +1,27 @@
-# TechCrush Tutorial Class - Authentication API with RBAC
+# 🩸 BloodLink API
 
-A Node.js authentication API with Role-Based Access Control (RBAC), built using Express and Sequelize.
+> **Connecting hospitals that need blood with eligible, verified donors nearby — fast, safe, and free of commercialisation.**
+
+BloodLink is a backend API for a blood donor matching and emergency request platform, built for the Nigerian healthcare context. Hospitals and blood banks post verified blood requests; compatible, eligible donors nearby are notified; donations are tracked; and every blood bag is QR-serialised and lab-screened before it can enter circulation.
+
+This repository is the **backend** — a Node.js + Express + Sequelize (MySQL) REST API.
+
+---
+
+## Project Context
+
+Nigeria needs an estimated **1.8–2 million units of blood a year** but collects only about **500,000**. Roughly three in four pints needed in hospitals are not available. Voluntary donors supply only a small share; most blood comes from relatives asked to donate at short notice ("replacement donors") or from paid donors found through informal agents around hospitals.
+
+When a woman bleeds after childbirth, an accident victim arrives at A&E, or a sickle cell patient needs a transfusion, relatives run around asking friends, posting on WhatsApp and X, and sometimes paying agents. Precious hours are lost, and blood from unscreened commercial sources carries real risks.
+
+**BloodLink solves this by:**
+- Connecting hospitals and blood banks with **registered, eligible voluntary donors nearby**
+- Verifying **facilities** before they can post requests
+- Matching by **blood group compatibility, geo-radius, and eligibility**
+- **Never allowing payment for donation** — the platform matches people, it does not store, transport, or sell blood
+- **QR-serialising every blood bag** and gating it through a certified lab screening before it can be released
+
+---
 
 ## Features
 
