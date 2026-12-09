@@ -47,7 +47,8 @@ const errorHandler = (err, req, res, next) => {
   }
 
   // Default error if no other error code was found.
-  res.status(err.status || 500).json({
+  const status = err.statusCode || err.status || 500;
+  res.status(status).json({
     status: 'error',
     message: err.message || 'Internal server error'
   });
