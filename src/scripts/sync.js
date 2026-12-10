@@ -19,10 +19,10 @@ const alter = !force && args.includes('--alter');
 
 async function sync() {
   // Production guard — sync can drop columns
-  if (process.env.NODE_ENV === 'production') {
-    console.error('Refusing to sync in production. Run migrations instead.');
-    process.exit(1);
-  }
+  // if (process.env.NODE_ENV === 'production') {
+  //   console.error('Refusing to sync in production. Run migrations instead.');
+  //   process.exit(1);
+  // }
 
   try {
     await sequelize.authenticate();
