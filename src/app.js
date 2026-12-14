@@ -13,6 +13,7 @@ import errorHandler from './middleware/errorHandler.js';
 import facilityRoutes from './routes/facilityRoutes.js';
 import requesterRoutes from './routes/requesterRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import { fileURLToPath } from 'url';
 
 // Load environment variables
 dotenv.config();
@@ -67,8 +68,16 @@ const startServer = async () => {
   }
 };
 
-const isMainModule =
-  process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replace(/\\/g, '/')}`).href;
+// const isMainModule =
+//   process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replace(/\\/g, '/')}`).href;
+
+// if (isMainModule) {
+//   startServer();
+// }
+
+const __filename = fileURLToPath(import.meta.url);
+
+const isMainModule = process.argv[1] && process.argv[1] === __filename;
 
 if (isMainModule) {
   startServer();
