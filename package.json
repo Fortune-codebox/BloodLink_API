@@ -37,11 +37,11 @@
     "nodemailer": "^6.9.5",
     "sequelize": "^6.33.0",
     "swagger-jsdoc": "^6.2.8",
-    "swagger-ui-express": "^5.0.1"
+    "swagger-ui-express": "^5.0.1",
+    "sequelize-cli": "^6.6.5"
   },
   "devDependencies": {
     "nodemon": "^3.0.1",
-    "sequelize-cli": "^6.6.5",
     "supertest": "^7.3.2"
   }
 }
